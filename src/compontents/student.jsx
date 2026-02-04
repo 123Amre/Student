@@ -36,7 +36,7 @@ useEffect(() => {
         {
          await axios.post("http://localhost:8089/api/v1/student/save",
         {
-        // studentid: id,   
+        studentid: studentid,  
         studentname: studentname,
         studentaddress: studentaddress,
           mobile: mobile
@@ -60,7 +60,7 @@ useEffect(() => {
     setName(students.studentname);
     setAddress(students.studentaddress);
     setMobile(students.mobile); 
-    setId(students._id);
+    setId(students.studentid);
    }
  
    async function DeleteStudent(studentid)
@@ -78,7 +78,7 @@ useEffect(() => {
        {
         await axios.put("http://localhost:8089/api/v1/student/edit/" + studentid ,
        {
-
+        studentid: studentid,
         studentname: studentname,
         studentaddress: studentaddress,
          mobile: mobile
@@ -101,21 +101,22 @@ useEffect(() => {
 
 //Design
 
-  return (
+    return (
     <div>
-       <h1>Student Details</h1>
+       <h1>Student Form</h1>
        <div class="container mt-4" >
           <form>
-            {/* <div class="form-group">
+              <div class="form-group">
                 <label>Student Id</label>
-                <input  type="text" class="form-control" id="studentId"
-                value={studentid}
-                onChange={(event) =>
-                  {
-                    setId(event.target.value);      
-                  }}
+                <input type="text" class="form-control" id="studentId"
+                  value={studentid}          // ✅ correct state
+                  onChange={(event) => {
+                    setId(event.target.value);     // ✅ correct setter
+                    }}
                 />
-              </div>              */}
+
+              </div>
+             
               <div class="form-group">
                 <label>Student Name</label>
                 <input  type="text" class="form-control" id="studentname"
@@ -162,7 +163,7 @@ useEffect(() => {
 <table class="table table-dark" align="center">
   <thead>
     <tr>
-    {/* <th scope="col">Student Id</th> */}
+      <th scope="col">Student Id</th>
       <th scope="col">Student Name</th>
       <th scope="col">Student Address</th>
       <th scope="col">Student Mobile</th>
@@ -175,7 +176,7 @@ useEffect(() => {
             return(
             <tbody>
                 <tr>
-                <th scope="row">{student._id}</th>    
+                <td>{student.studentid}</td>
                 <td>{student.studentname}</td>
                 <td>{student.studentaddress}</td>
                 <td>{student.mobile}</td>        
@@ -190,6 +191,6 @@ useEffect(() => {
             </table>
        </div>
             );
-        } 
+        }
   
   export default Student;
